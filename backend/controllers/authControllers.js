@@ -18,10 +18,10 @@ const login = async (req, res, next) => {
             "user_id": user.rows[0].user_id,
             "role": user.rows[0].role
         }
-        const token = await jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1h' })
+        const token = await jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '8h' })
         res.status(200).json({
             "message": "login success",
-            "user": { 'user_id': user.rows[0].user_id, 'name': user.rows[0].user_id, 'role': user.rows[0].role },
+            "user": { 'user_id': user.rows[0].user_id, 'name': user.rows[0].name, 'role': user.rows[0].role },
             "token": token
         })
     }

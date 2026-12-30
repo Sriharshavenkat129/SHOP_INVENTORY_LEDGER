@@ -1,11 +1,9 @@
 const router =require('express').Router()
+const {getAllProducts,getMoventsByProductId} = require('../controllers/productControllers')
+const {authMiddleware} = require('../middlewares/middleware')
 
-router.get('/',async (req,res)=>{
-    res.status(200).send('proiducts get route hit')
-})
+router.get('/',authMiddleware,getAllProducts)
 
-router.get('/:productId',async (req,res)=>{
-    res.status(200).send('product movements get route hit')
-})
+router.get('/:productId',authMiddleware,getMoventsByProductId)
 
 module.exports = router
